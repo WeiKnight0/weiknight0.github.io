@@ -1,11 +1,12 @@
 .world-article {
-  --academic-blue: 96 165 250;
-  --academic-gold: 235 188 96;
-  --academic-green: 83 193 157;
-  --academic-purple: 185 148 235;
-  --academic-red: 237 137 147;
-  --academic-orange: 237 164 111;
-  --proof-gray: 176 183 193;
+  --academic-cyan: var(--cyan-400);
+  --academic-blue: var(--cyan-400);
+  --academic-gold: 208 162 21;
+  --academic-green: 135 154 57;
+  --academic-purple: 139 126 200;
+  --academic-red: 209 77 65;
+  --academic-orange: 218 112 44;
+  --proof-gray: 150 168 165;
   width: min(100% - 3rem, 56rem);
   margin-inline: auto;
   padding-block: 3rem 5rem;
@@ -16,13 +17,14 @@
 }
 
 html[data-color-theme='light'] .world-article {
-  --academic-blue: 35 90 163;
-  --academic-gold: 140 94 15;
-  --academic-green: 26 115 88;
-  --academic-purple: 112 67 163;
-  --academic-red: 170 58 76;
-  --academic-orange: 160 83 31;
-  --proof-gray: 104 112 123;
+  --academic-cyan: var(--cyan-600);
+  --academic-blue: var(--cyan-600);
+  --academic-gold: 173 131 1;
+  --academic-green: 102 128 11;
+  --academic-purple: 94 64 157;
+  --academic-red: 175 48 41;
+  --academic-orange: 188 82 21;
+  --proof-gray: 88 107 104;
 }
 
 .world-back {
@@ -81,7 +83,7 @@ body.site-body main .world-prose :is(h2, h3, h4, h5, h6) { color: rgb(var(--page
 .world-prose tbody tr:last-child td { border-bottom: 2px solid rgb(var(--page-border) / 0.45); }
 .world-prose pre { margin-block: 1.4em; padding: 1em 1.2em; overflow-x: auto; border: 1px solid rgb(var(--page-border) / 0.15); border-radius: 0; font-size: 0.82em; line-height: 1.65; }
 .world-prose code { font-family: Consolas, 'Courier New', monospace; }
-.world-prose :not(pre) > code { padding: 0.12em 0.3em; background: rgb(var(--academic-blue) / 0.09); font-size: 0.85em; }
+.world-prose :not(pre) > code { padding: 0.12em 0.35em; border-radius: 0.25rem; background: rgb(var(--academic-cyan) / 0.12); color: rgb(var(--academic-cyan)); font-size: 0.85em; }
 .world-prose mark { padding: 0.1em 0.2em; color: inherit; background: rgb(var(--academic-gold) / 0.2); }
 .world-prose hr { margin-block: 2em; border: 0; border-top: 1px solid rgb(var(--page-border) / 0.2); }
 .world-prose img { display: block; max-width: 100%; height: auto; margin: 1.5em auto; }
