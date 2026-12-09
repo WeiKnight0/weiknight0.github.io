@@ -107,8 +107,8 @@ const projects = projectExperience;
 </Base>
 
 <style>
-  .resume-home { width: min(100% - 3rem, 67rem); margin-inline: auto; padding-block: 3rem 2rem; font-family: Arial, "Microsoft YaHei", "PingFang SC", sans-serif; }
-  body.site-body main.resume-home :is(h1, h2, h3) { letter-spacing: normal; }
+  .resume-home { width: min(100% - 3rem, var(--container-page)); margin-inline: auto; padding-block: 3rem 2rem; }
+  body.site-body main.resume-home :is(h1, h2, h3) { letter-spacing: -0.02em; }
   .resume-intro { display: grid; grid-template-columns: minmax(0, 1fr) 7rem; align-items: center; gap: 2rem; padding-bottom: 2.25rem; }
   .resume-identity h1 { margin: 0; font-size: clamp(2.7rem, 6vw, 4rem); font-weight: 700; line-height: 1.1; }
   .resume-dot { color: rgb(var(--real-accent)); }
@@ -119,14 +119,14 @@ const projects = projectExperience;
   .resume-contact a:hover { text-decoration: underline; }
   .resume-avatar { width: 7rem; height: 7rem; border: 1px solid rgb(var(--page-border) / 0.1); border-radius: 0.6rem; object-fit: cover; background: rgb(var(--page-surface)); }
   .resume-section { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 2rem; padding-block: 1.75rem; border-top: 1px solid rgb(var(--page-border) / 0.15); scroll-margin-top: 6rem; }
-  .resume-section-label h2 { margin: 0.2rem 0 0; color: rgb(var(--real-accent)); font-size: 0.9rem; font-weight: 650; letter-spacing: 0.035em; line-height: 1.6; white-space: nowrap; }
+  .resume-section-label h2 { margin: 0.2rem 0 0; color: rgb(var(--real-accent)); font-size: 0.9rem; font-weight: 600; letter-spacing: 0.03em; line-height: 1.6; white-space: nowrap; }
   .resume-section-label > a { display: inline-block; margin-top: 0.7rem; font-size: 0.86rem; }
   .resume-section-content { min-width: 0; }
   .resume-entry-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0.45rem 1.5rem; }
-  .resume-home h3 { margin: 0; font-size: 1.05rem; font-weight: 680; line-height: 1.6; }
+  .resume-home h3 { margin: 0; font-size: 1.05rem; font-weight: 600; line-height: 1.6; }
   .resume-home h3 a { text-decoration: none; }
   .resume-home h3 a:hover { color: rgb(var(--real-accent)); }
-  .resume-meta { color: rgb(var(--page-muted)); font-size: 0.9rem; }
+  .resume-meta { color: rgb(var(--page-muted)); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
   .resume-subtitle { margin: 0.25rem 0 0; color: rgb(var(--page-text) / 0.8); font-size: 0.9rem; }
   .resume-description { margin: 0.65rem 0 0; color: rgb(var(--page-muted)); font-size: 0.9rem; line-height: 1.8; }
   .resume-skills { display: grid; gap: 0.6rem; margin: 0; padding-left: 1.1rem; list-style: disc; font-size: 0.9rem; line-height: 1.7; }
@@ -135,7 +135,7 @@ const projects = projectExperience;
   .resume-skills dt { display: inline; color: rgb(var(--page-text)); font-weight: 700; }
   .resume-skills dt::after { content: ': '; }
   .resume-skills dd { display: inline; margin: 0; color: rgb(var(--page-text) / 0.88); font-weight: 400; }
-  .resume-project-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin-top: 0.35rem; color: rgb(var(--page-muted)); font-size: 0.9rem; line-height: 1.7; }
+  .resume-project-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin-top: 0.35rem; color: rgb(var(--page-muted)); font-size: 0.9rem; line-height: 1.7; font-variant-numeric: tabular-nums; }
   .resume-project + .resume-project { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgb(var(--page-border) / 0.08); }
   .resume-project-links { display: flex; gap: 1.15rem; font-size: 0.88rem; font-weight: 600; color: rgb(var(--real-accent)); }
   .resume-project-links a { text-decoration: none; }
