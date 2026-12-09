@@ -21,9 +21,9 @@ const sourceLabel = locale === 'zh-cn' ? '查看源码' : 'View source';
 
 <style>
   .project-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 2.5rem; }
-  .project-list-item { display: flex; min-width: 0; flex-direction: column; padding: 1.5rem; border: 1px solid rgb(var(--page-border) / 0.13); border-radius: 0.5rem; background: rgb(var(--page-surface)); transition: border-color 140ms ease, background-color 140ms ease; }
+  .project-list-item { display: flex; min-width: 0; flex-direction: column; padding: 1.5rem; border: 1px solid rgb(var(--page-border) / 0.13); border-radius: 0.65rem; background: rgb(var(--page-surface)); transition: border-color 140ms ease, background-color 140ms ease; }
   .project-list-item:hover { border-color: rgb(var(--real-accent) / 0.4); background: rgb(var(--real-surface-hover) / 0.55); }
-  .project-list-item h2 { margin: 0; font-size: 1.15rem; font-weight: 680; line-height: 1.45; }
+  .project-list-item h2 { margin: 0; font-size: 1.15rem; font-weight: 600; line-height: 1.45; }
   .project-list-item h2 a { overflow-wrap: anywhere; text-decoration: none; }
   .project-list-item h2 a:hover, .project-source:hover { color: rgb(var(--real-accent)); text-decoration: underline; }
   .project-list-item p { margin: 0.65rem 0 1rem; color: rgb(var(--page-muted)); font-size: 0.92rem; line-height: 1.65; }
