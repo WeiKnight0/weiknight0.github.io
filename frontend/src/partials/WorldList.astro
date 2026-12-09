@@ -1,0 +1,116 @@
+---
+import { getCollection } from 'astro:content';
+import { type Locale, worldCategoryLabels } from '@/utils/i18n';
+import { sitePath } from '@/utils/paths.mjs';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const categoryLabel = worldCategoryLabels[locale];
+const items = (await getCollection('world'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .filter((item) => item.slug.startsWith(`${locale}/theory/`));
+
+const getWorldSlug = (slug: string) => slug.split('/').at(-1);
+const hrefPrefix = locale === 'zh-cn' ? '/worldbuilding/zh-cn/' : '/worldbuilding/';
+const heading = locale === 'zh-cn' ? '世界观' : 'Worldbuilding';
+const eyebrow = locale === 'zh-cn' ? '设定与理论档案' : 'Archive';
+const readLabel = locale === 'zh-cn' ? '阅读全文' : 'Read article';
+---
+
+<section class="page-shell world-index">
+  <header class="world-index-header">
+    <p class="home-label">{eyebrow}</p>
+    <h1>{heading}</h1>
+  </header>
+
+  <section class="world-index-section" aria-labelledby="world-theory-heading">
+    <h2 id="world-theory-heading">{categoryLabel}</h2>
+    <div class="world-grid">
+      {items.map((item) => (
+        <a class="world-card" href={sitePath(`${hrefPrefix}${getWorldSlug(item.slug)}/`)}>
+          <h3>{item.data.title}</h3>
+          <p>{item.data.description}</p>
+          <span class="world-card-link">{readLabel} <span aria-hidden="true">→</span></span>
+        </a>
+      ))}
+    </div>
+  </section>
+</section>
+
+<style>
+  .world-index-header {
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid rgb(var(--page-border) / 0.14);
+  }
+  .world-index-header h1 {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 2.65rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: rgb(var(--page-text));
+  }
+  .world-index-section {
+    margin-top: 2.25rem;
+  }
+  .world-index-section h2 {
+    margin: 0 0 1.25rem;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: rgb(var(--fiction-accent));
+  }
+  .world-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .world-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 1.5rem;
+    border: 1px solid rgb(var(--page-border) / 0.13);
+    border-radius: 0.65rem;
+    background: rgb(var(--page-surface));
+    text-decoration: none;
+    transition: border-color 140ms ease, background-color 140ms ease;
+  }
+  .world-card:hover {
+    border-color: rgb(var(--fiction-accent) / 0.45);
+    background: rgb(var(--fiction-surface-hover) / 0.55);
+  }
+  .world-card:focus-visible {
+    outline: 2px solid rgb(var(--fiction-accent));
+    outline-offset: 4px;
+  }
+  .world-card h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.45;
+    color: rgb(var(--page-text));
+    transition: color 140ms ease;
+  }
+  .world-card:hover h3 {
+    color: rgb(var(--fiction-accent));
+  }
+  .world-card p {
+    margin: 0.65rem 0 1.25rem;
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: rgb(var(--page-muted));
+  }
+  .world-card-link {
+    margin-top: auto;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: rgb(var(--fiction-accent));
+  }
+  @media (max-width: 680px) {
+    .world-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
